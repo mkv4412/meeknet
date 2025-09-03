@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: 'var(--background)',
+                        foreground: 'var(--foreground)',
+                        muted: 'var(--muted)',
+                        'muted-foreground': 'var(--muted-foreground)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: system-ui, sans-serif; }
+    </style>
+</head>
+<body class="p-8">
+    <h1 class="text-center mb-8">Navigation Hub</h1>
+    
+    <div id="navigation-grid" class="grid grid-cols-2 gap-4 max-w-4xl mx-auto">
+        <!-- Navigation buttons will be generated here -->
+    </div>
+    
+    <div class="mt-8 max-w-4xl mx-auto">
+        <h3>How to add a new button:</h3>
+        <div class="mt-2 font-mono text-sm bg-gray-100 p-3 rounded">
+            { title: "Your Page", url: "yourpage.html", color: "bg-emerald-500 hover:bg-emerald-600", textColor: "text-white" }
+        </div>
+    </div>
+
+    <script>
+        // Navigation Homepage Configuration
+        // To add a new button, copy and paste one of these objects and modify the values:
+        const navigationButtons = [
+            { 
+                title: "TBC", 
+                url: "dashboard.html", 
+                color: "bg-blue-500 hover:bg-blue-600", 
+                textColor: "text-white" 
+            },
+            { 
+                title: "TBC", 
+                url: "analytics.html", 
+                color: "bg-green-500 hover:bg-green-600", 
+                textColor: "text-white" 
+            },
+            { 
+                title: "TBC", 
+                url: "settings.html", 
+                color: "bg-purple-500 hover:bg-purple-600", 
+                textColor: "text-white" 
+            },
+            { 
+                title: "TBC", 
+                url: "profile.html", 
+                color: "bg-orange-500 hover:bg-orange-600", 
+                textColor: "text-white" 
+            },
+            { 
+                title: "TBC", 
+                url: "reports.html", 
+                color: "bg-red-500 hover:bg-red-600", 
+                textColor: "text-white" 
+            },
+            { 
+                title: "TBC", 
+                url: "tasks.html", 
+                color: "bg-indigo-500 hover:bg-indigo-600", 
+                textColor: "text-white" 
+            },
+            { 
+                title: "TBC", 
+                url: "calendar.html", 
+                color: "bg-pink-500 hover:bg-pink-600", 
+                textColor: "text-white" 
+            },
+            { 
+                title: "TBC", 
+                url: "messages.html", 
+                color: "bg-cyan-500 hover:bg-cyan-600", 
+                textColor: "text-white" 
+            },
+            { 
+                title: "TBC", 
+                url: "files.html", 
+                color: "bg-yellow-500 hover:bg-yellow-600", 
+                textColor: "text-black" 
+            },
+            { 
+                title: "TBC", 
+                url: "help.html", 
+                color: "bg-gray-500 hover:bg-gray-600", 
+                textColor: "text-white" 
+            },
+            { 
+                title: "TBC", 
+                url: "docs.html", 
+                color: "bg-teal-500 hover:bg-teal-600", 
+                textColor: "text-white" 
+            },
+            { 
+                title: "TBC", 
+                url: "example.html", 
+                color: "bg-slate-500 hover:bg-slate-600", 
+                textColor: "text-white" 
+            }
+        ];
+
+        function createNavigationButton(button) {
+            const link = document.createElement('a');
+            link.href = button.url;
+            link.className = `${button.color} ${button.textColor} rounded-lg p-6 flex items-center justify-center h-24 no-underline`;
+            link.textContent = button.title;
+            return link;
+        }
+
+        function renderNavigationButtons() {
+            const grid = document.getElementById('navigation-grid');
+            grid.innerHTML = '';
+            
+            navigationButtons.forEach(button => {
+                const buttonElement = createNavigationButton(button);
+                grid.appendChild(buttonElement);
+            });
+        }
+
+        // Initialize the navigation buttons when the page loads
+        document.addEventListener('DOMContentLoaded', renderNavigationButtons);
+    </script>
+</body>
+</html>
